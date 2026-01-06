@@ -40,7 +40,7 @@ app.layout = html.Div([
     html.Div([
         html.H1("🌍 Global Energy Efficiency Dashboard", 
                 style={'textAlign': 'center', 'color': '#2c3e50', 'marginBottom': '5px'}),
-        html.P("Analyzing GDP per Capita vs Energy Consumption (1980-2022)",
+        html.P("Analyzing GDP per Capita vs Energy Use per Capita (1965-2022)",
                style={'textAlign': 'center', 'color': '#7f8c8d', 'fontSize': '16px'})
     ], style={'padding': '20px', 'backgroundColor': '#ecf0f1'}),
     
@@ -71,9 +71,9 @@ app.layout = html.Div([
             
             # Panel 2: Animated Bubble Chart
             html.Div([
-                html.H3("🎬 GDP vs Energy Over Time", 
+                html.H3("🎬 GDP per Capita vs Energy Use per Capita", 
                         style={'textAlign': 'center', 'color': '#34495e'}),
-                html.P("Watch countries evolve from 1980 to 2022",
+                html.P("Watch countries evolve from 1965 to 2022",
                        style={'textAlign': 'center', 'color': '#95a5a6', 'fontSize': '12px'}),
                 dcc.Graph(id='bubble-chart', style={'height': '500px'})
             ], style={'width': '48%', 'display': 'inline-block', 'padding': '10px',
@@ -154,10 +154,10 @@ def update_map(selected_year):
         color_continuous_scale='RdYlGn',
         range_color=[0, 1],
         labels={
-            'Efficiency_Score': 'Efficiency',
+            'Efficiency_Score': 'Efficiency Score',
             'GDP_Per_Capita': 'GDP per Capita ($)',
-            'Energy_Per_Capita_kWh': 'Energy (kWh)',
-            'GDP_per_Energy_Ratio': 'GDP/Energy Ratio'
+            'Energy_Per_Capita_kWh': 'Energy Use per Capita (kWh)',
+            'GDP_per_Energy_Ratio': 'GDP / Energy Use Ratio'
         }
     )
     
@@ -217,8 +217,8 @@ def update_bubble_chart(_):
         },
         labels={
             'GDP_Per_Capita': 'GDP per Capita ($)',
-            'Energy_Per_Capita_kWh': 'Energy per Capita (kWh)',
-            'Efficiency_Score': 'Efficiency'
+            'Energy_Per_Capita_kWh': 'Energy Use per Capita (kWh)',
+            'Efficiency_Score': 'Efficiency Score'
         },
         log_x=True,
         log_y=True
@@ -226,11 +226,11 @@ def update_bubble_chart(_):
     
     fig.update_layout(
         xaxis_title="GDP per Capita ($) - Log Scale",
-        yaxis_title="Energy per Capita (kWh) - Log Scale",
+        yaxis_title="Energy Use per Capita (kWh) - Log Scale",
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(245,246,250,1)',
         margin=dict(l=60, r=20, t=40, b=60),
-        coloraxis_colorbar=dict(title="Efficiency")
+        coloraxis_colorbar=dict(title="Efficiency<br>Score")
     )
     
     # Slow down animation
